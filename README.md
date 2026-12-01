@@ -27,3 +27,7 @@ plus sign-in, saved progress and the leaderboard. Standalone, the game works wit
 requests simply 404 and the game skips them.
 
 More VRG games: https://github.com/vrgli/games
+
+## Follow VRG
+
+New games and updates are announced on the shared VRG channels: [Telegram](https://play.vrg.li/telegram) · [Bluesky](https://play.vrg.li/bluesky) · [Mastodon](https://play.vrg.li/mastodon).
