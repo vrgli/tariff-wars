@@ -27,12 +27,14 @@
       var s = g.getState();
       if (s.seed !== tracked.seed) {
         tracked = { seed: s.seed, reported: false };
+        if (window.vgShareHide) window.vgShareHide();
         // Only a game that is actually being played: the start screen deals a
         // fresh seed every time the mode changes.
         if (window.vgTrack && s.mode && s.status !== 'done') window.vgTrack('solo_start', { mode: s.mode, humans: 1, ai: 3 });
       }
       if (s.status === 'done' && !tracked.reported) {
         tracked.reported = true;
+        if (window.vgShare) window.vgShare('Tariff Wars: I finished ' + (s.place || '') + ' with ' + s.score + ' points' + (s.won ? ' and won the table.' : '.'));
         fetch('/api/sessions', {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
           body: JSON.stringify({
